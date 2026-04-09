@@ -41,7 +41,7 @@ function App() {
       }
       const data = await response.json();
       setTodos(data);
-    } catch (err) {
+    } catch (_err) { // eslint-disable-line @typescript-eslint/no-unused-vars
       setError('Unable to load todos');
     } finally {
       setLoading(false);
@@ -52,7 +52,7 @@ function App() {
     if (token) {
       fetchTodos();
     }
-  }, [token]);
+  }, [token]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const saveToken = (value: string) => {
     localStorage.setItem('todo-token', value);
@@ -83,7 +83,7 @@ function App() {
         setAuthMode('login');
         setError('Registration complete. Please log in.');
       }
-    } catch (err) {
+    } catch (_err) { // eslint-disable-line @typescript-eslint/no-unused-vars
       setError('Unable to authenticate');
     }
   };
@@ -108,7 +108,7 @@ function App() {
       const todo = await response.json();
       setTodos((current) => [...current, todo]);
       setTitle('');
-    } catch (err) {
+    } catch (_err) { // eslint-disable-line @typescript-eslint/no-unused-vars
       setError('Unable to add todo');
     }
   };
@@ -122,8 +122,10 @@ function App() {
         body: JSON.stringify({ completed: !todo.completed }),
       });
       const updated = await response.json();
-      setTodos((current) => current.map((item) => (item.id === updated.id ? updated : item)));
-    } catch (err) {
+      setTodos((current) =>
+        current.map((item) => (item.id === updated.id ? updated : item)),
+      );
+    } catch (_err) { // eslint-disable-line @typescript-eslint/no-unused-vars
       setError('Unable to update todo');
     }
   };
@@ -136,7 +138,7 @@ function App() {
         headers: createHeaders(),
       });
       setTodos((current) => current.filter((todo) => todo.id !== id));
-    } catch (err) {
+    } catch (_err) { // eslint-disable-line @typescript-eslint/no-unused-vars
       setError('Unable to delete todo');
     }
   };
@@ -160,7 +162,9 @@ function App() {
             onChange={(event) => setPassword(event.target.value)}
             placeholder="Password"
           />
-          <button type="submit">{authMode === 'login' ? 'Log in' : 'Register'}</button>
+          <button type="submit">
+            {authMode === 'login' ? 'Log in' : 'Register'}
+          </button>
         </form>
 
         <button
@@ -170,7 +174,9 @@ function App() {
             setAuthMode(authMode === 'login' ? 'register' : 'login');
           }}
         >
-          {authMode === 'login' ? 'Need an account? Register' : 'Already have an account? Log in'}
+          {authMode === 'login'
+            ? 'Need an account? Register'
+            : 'Already have an account? Log in'}
         </button>
 
         {error ? <p className="error-message">{error}</p> : null}

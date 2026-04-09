@@ -1,0 +1,18 @@
+{
+  "name": "todo-monorepo",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "turbo run dev --parallel",
+    "build": "turbo run build",
+    "test": "npm --workspace=todo-backend test",
+    "lint": "turbo run lint",
+    "start:backend": "npm --workspace=todo-backend run dev",
+    "frontend:dev": "npm --workspace=todo-frontend run dev"
+  },
+  "devDependencies": {
+    "turbo": "^1.11.0"
+  }
+}

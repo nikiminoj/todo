@@ -1,0 +1,18 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "pipeline": {
+    "build": {
+      "dependsOn": [
+        "^build"
+      ],
+      "outputs": [
+        "apps/backend/dist/**",
+        "apps/frontend/dist/**"
+      ]
+    },
+    "dev": {
+      "cache": false
+    },
+    "lint": {}
+  }
+}

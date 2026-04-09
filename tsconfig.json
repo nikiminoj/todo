@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "composite": true
+  },
+  "references": [
+    { "path": "apps/backend/tsconfig.json" },
+    { "path": "apps/frontend/tsconfig.json" }
+  ]
+}

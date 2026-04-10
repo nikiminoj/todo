@@ -1,0 +1,5 @@
+
+> todo-frontend@0.0.1 lint
+> eslint . --ext ts,tsx --max-warnings 0
+
+⠙[1G[0K

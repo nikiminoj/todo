@@ -1,4 +1,4 @@
-import { ConflictException, Injectable, UnauthorizedException } from '@nestjs/common';
+import { ConflictException, Injectable } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcryptjs';
 import { UsersService } from '../users/users.service';
@@ -23,7 +23,7 @@ export class AuthService {
       return null;
     }
 
-    const { password: _password, ...result } = user;
+    const { password: _password, ...result } = user; // eslint-disable-line @typescript-eslint/no-unused-vars
     return result;
   }
 

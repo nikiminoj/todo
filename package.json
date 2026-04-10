@@ -9,6 +9,7 @@
     "build": "turbo run build",
     "test": "npm --workspace=todo-backend test",
     "lint": "turbo run lint",
+    "format": "turbo run format",
     "start:backend": "npm --workspace=todo-backend run dev",
     "frontend:dev": "npm --workspace=todo-frontend run dev"
   },

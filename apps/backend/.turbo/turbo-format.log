@@ -1,0 +1,28 @@
+
+> todo-backend@0.0.1 format
+> prettier --write "src/**/*.ts" "test/**/*.ts"
+
+src/analytics/analytics.controller.ts[2K[1G[90msrc/analytics/analytics.controller.ts[39m 150ms (unchanged)
+src/analytics/analytics.entity.ts[2K[1G[90msrc/analytics/analytics.entity.ts[39m 17ms (unchanged)
+src/analytics/analytics.module.ts[2K[1G[90msrc/analytics/analytics.module.ts[39m 8ms (unchanged)
+src/analytics/analytics.service.ts[2K[1G[90msrc/analytics/analytics.service.ts[39m 19ms (unchanged)
+src/app.module.ts[2K[1G[90msrc/app.module.ts[39m 11ms (unchanged)
+src/auth/auth.controller.ts[2K[1G[90msrc/auth/auth.controller.ts[39m 12ms (unchanged)
+src/auth/auth.module.ts[2K[1G[90msrc/auth/auth.module.ts[39m 8ms (unchanged)
+src/auth/auth.service.ts[2K[1G[90msrc/auth/auth.service.ts[39m 17ms (unchanged)
+src/auth/constants.ts[2K[1G[90msrc/auth/constants.ts[39m 6ms (unchanged)
+src/auth/jwt-auth.guard.ts[2K[1G[90msrc/auth/jwt-auth.guard.ts[39m 3ms (unchanged)
+src/auth/jwt.strategy.ts[2K[1G[90msrc/auth/jwt.strategy.ts[39m 7ms (unchanged)
+src/logging/logging.middleware.ts[2K[1G[90msrc/logging/logging.middleware.ts[39m 8ms (unchanged)
+src/main.ts[2K[1G[90msrc/main.ts[39m 3ms (unchanged)
+src/todos/todo.entity.ts[2K[1G[90msrc/todos/todo.entity.ts[39m 2ms (unchanged)
+src/todos/todo.interface.ts[2K[1G[90msrc/todos/todo.interface.ts[39m 2ms (unchanged)
+src/todos/todos.controller.ts[2K[1G[90msrc/todos/todos.controller.ts[39m 8ms (unchanged)
+src/todos/todos.module.ts[2K[1G[90msrc/todos/todos.module.ts[39m 3ms (unchanged)
+src/todos/todos.service.ts[2K[1G[90msrc/todos/todos.service.ts[39m 17ms (unchanged)
+src/users/user.entity.ts[2K[1G[90msrc/users/user.entity.ts[39m 3ms (unchanged)
+src/users/users.module.ts[2K[1G[90msrc/users/users.module.ts[39m 8ms (unchanged)
+src/users/users.service.ts[2K[1G[90msrc/users/users.service.ts[39m 9ms (unchanged)
+test/analytics.service.spec.ts[2K[1G[90mtest/analytics.service.spec.ts[39m 17ms (unchanged)
+test/auth.service.spec.ts[2K[1G[90mtest/auth.service.spec.ts[39m 27ms (unchanged)
+⠙[1G[0K

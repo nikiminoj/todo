@@ -32,7 +32,10 @@ describe('AnalyticsService', () => {
   it('should increment a missing metric', async () => {
     await service.increment('event_test');
     expect(repository.findOneBy).toHaveBeenCalledWith({ key: 'event_test' });
-    expect(repository.create).toHaveBeenCalledWith({ key: 'event_test', value: 1 });
+    expect(repository.create).toHaveBeenCalledWith({
+      key: 'event_test',
+      value: 1,
+    });
     expect(repository.save).toHaveBeenCalled();
   });
 
@@ -41,6 +44,9 @@ describe('AnalyticsService', () => {
     (repository.findOneBy as jest.Mock).mockResolvedValueOnce(stored);
 
     await service.increment('event_test', 2);
-    expect(repository.save).toHaveBeenCalledWith({ key: 'event_test', value: 7 });
+    expect(repository.save).toHaveBeenCalledWith({
+      key: 'event_test',
+      value: 7,
+    });
   });
 });

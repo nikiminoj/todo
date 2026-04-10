@@ -25,10 +25,7 @@ export class TodosService {
     return saved;
   }
 
-  async update(
-    id: number,
-    updates: Partial<Omit<Todo, 'id'>>,
-  ): Promise<Todo> {
+  async update(id: number, updates: Partial<Omit<Todo, 'id'>>): Promise<Todo> {
     const todo = await this.findOne(id);
     const updated = { ...todo, ...updates };
     const saved = await this.todosRepository.save(updated as TodoEntity);

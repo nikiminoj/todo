@@ -44,7 +44,11 @@ describe('AuthService', () => {
   });
 
   it('should sign in a valid user', async () => {
-    mockUsersService.findByUsername.mockResolvedValue({ id: 1, username: 'test', password: '$2a$10$...' });
+    mockUsersService.findByUsername.mockResolvedValue({
+      id: 1,
+      username: 'test',
+      password: '$2a$10$...',
+    });
     const valid = await service.validateUser('test', 'password');
     expect(valid).toEqual({ id: 1, username: 'test' });
   });
@@ -54,11 +58,18 @@ describe('AuthService', () => {
     mockUsersService.create.mockResolvedValue({ id: 1, username: 'newuser' });
     const user = await service.register('newuser', 'password');
     expect(user).toEqual({ id: 1, username: 'newuser' });
-    expect(mockAnalyticsService.increment).toHaveBeenCalledWith('auth_registrations');
+    expect(mockAnalyticsService.increment).toHaveBeenCalledWith(
+      'auth_registrations',
+    );
   });
 
   it('should throw on duplicate username', async () => {
-    mockUsersService.findByUsername.mockResolvedValue({ id: 1, username: 'existing' });
-    await expect(service.register('existing', 'password')).rejects.toThrow(ConflictException);
+    mockUsersService.findByUsername.mockResolvedValue({
+      id: 1,
+      username: 'existing',
+    });
+    await expect(service.register('existing', 'password')).rejects.toThrow(
+      ConflictException,
+    );
   });
 });
